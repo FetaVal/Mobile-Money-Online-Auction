@@ -1,0 +1,57 @@
+<div class="section-header">
+    <h2 class="section-title">
+        <span class="hot-icon">
+            <i class="fas fa-fire"></i> Hot Auctions
+        </span>
+    </h2>
+    <span class="auction-count">{{ item_count }} auction{{ item_count|pluralize }} found</span>
+</div>
+
+{% if items %}
+<div class="row g-4">
+    {% for item in items %}
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card item-card">
+            {% if item.main_image %}
+            <img src="{{ item.main_image.url }}" class="card-img-top" alt="{{ item.title }}">
+            {% else %}
+            <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 240px;">
+                <i class="fas fa-image fa-4x text-white"></i>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                {% if item.is_ending_soon %}
+                <span class="ending-soon-badge">
+                    <i class="fas fa-clock"></i> Ending Soon
+                </span>
+                {% elif item.is_recently_added %}
+                <span class="new-badge">
+                    <i class="fas fa-star"></i> New
+                </span>
+                {% endif %}
+                <h5 class="card-title mb-2">{{ item.title|truncatewords:6 }}</h5>
+                <p class="card-text text-muted small mb-3">
+                    <i class="fas fa-tag"></i> {{ item.category.name|default:"Uncategorized" }}
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted d-block">Current Bid</small>
+                        <h5 class="price-display mb-0">UGX {{ item.current_price|floatformat:0 }}</h5>
+                        <small class="text-muted">{{ item.bid_count }} bid{{ item.bid_count|pluralize }}</small>
+                    </div>
+                    <a href="{% url 'item_detail' item.pk %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-gavel"></i> Bid
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-results">
+    <i class="fas fa-search"></i>
+    <h4>No Auctions Found</h4>
+    <p>Try adjusting your filters or search query</p>
+</div>
+{% endif %}

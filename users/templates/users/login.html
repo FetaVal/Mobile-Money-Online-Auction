@@ -1,0 +1,455 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - AuctionHub{% endblock %}
+
+{% block extra_css %}
+{% include 'includes/dynamic_background.html' with bg_slot='login' fallback_gradient='linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%)' %}
+
+<style>
+    body {
+        min-height: 100vh;
+    }
+    
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .login-card {
+        {% if backgrounds.login and backgrounds.login.is_active %}
+        background: rgba(255, 255, 255, {{ backgrounds.login.form_opacity }});
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        {% else %}
+        background: white;
+        {% endif %}
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+        max-width: 450px;
+        width: 100%;
+        animation: slideUp 0.5s ease-out;
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .login-header {
+        {% if backgrounds.login and backgrounds.login.is_active %}
+        background: linear-gradient(135deg, rgba(102, 126, 234, {{ backgrounds.login.form_opacity }}) 0%, rgba(118, 75, 162, {{ backgrounds.login.form_opacity }}) 100%);
+        {% else %}
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        {% endif %}
+        padding: 40px 30px;
+        text-align: center;
+        color: white;
+    }
+    
+    .login-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+    }
+    
+    .login-header p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 16px;
+    }
+    
+    .login-body {
+        padding: 40px 30px;
+        {% if backgrounds.login and backgrounds.login.is_active %}
+        background: transparent;
+        {% endif %}
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+    
+    .password-wrapper {
+        position: relative;
+    }
+    
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #64748b;
+        font-size: 18px;
+        transition: all 0.3s;
+    }
+    
+    .password-toggle:hover {
+        color: #667eea;
+    }
+    
+    .form-control {
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 15px;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+    
+    .slider-captcha {
+        margin: 25px 0;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+    }
+    
+    .slider-track {
+        position: relative;
+        height: 60px;
+        background: linear-gradient(90deg, #e2e8f0 0%, #cbd5e1 100%);
+        border-radius: 30px;
+        overflow: hidden;
+    }
+    
+    .slider-progress {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        width: 0%;
+        transition: width 0.1s;
+    }
+    
+    .slider-handle {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 60px;
+        height: 60px;
+        background: white;
+        border-radius: 50%;
+        cursor: grab;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: all 0.3s;
+        user-select: none;
+    }
+    
+    .slider-handle:active {
+        cursor: grabbing;
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    .slider-handle.verified {
+        background: #10b981;
+        color: white;
+    }
+    
+    .slider-text {
+        position: absolute;
+        width: 100%;
+        text-align: center;
+        top: 50%;
+        transform: translateY(-50%);
+        font-weight: 600;
+        color: #64748b;
+        pointer-events: none;
+        font-size: 14px;
+    }
+    
+    .slider-text.verified {
+        color: white;
+    }
+    
+    .btn-login {
+        width: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-login:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .forgot-password {
+        text-align: right;
+        margin-top: -15px;
+        margin-bottom: 20px;
+    }
+    
+    .forgot-password a {
+        color: #667eea;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    
+    .forgot-password a:hover {
+        text-decoration: underline;
+    }
+    
+    .divider {
+        text-align: center;
+        margin: 30px 0;
+        position: relative;
+    }
+    
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #e2e8f0;
+    }
+    
+    .divider span {
+        background: white;
+        padding: 0 15px;
+        position: relative;
+        color: #64748b;
+        font-size: 14px;
+    }
+    
+    .register-link {
+        text-align: center;
+        padding: 20px 0 0 0;
+    }
+    
+    .register-link a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .register-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card" {% if backgrounds.login and backgrounds.login.is_active %}style="background: rgba(255, 255, 255, {{ backgrounds.login.form_opacity }}); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"{% endif %}>
+        <div class="login-header" {% if backgrounds.login and backgrounds.login.is_active %}style="background: linear-gradient(135deg, rgba(102, 126, 234, {{ backgrounds.login.form_opacity }}) 0%, rgba(118, 75, 162, {{ backgrounds.login.form_opacity }}) 100%);"{% endif %}>
+            <h1>🔐 Welcome Back!</h1>
+            <p>Login to continue your bidding journey</p>
+        </div>
+        
+        <div class="login-body" {% if backgrounds.login and backgrounds.login.is_active %}style="background: transparent;"{% endif %}>
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            <form method="post" id="loginForm">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input type="text" name="username" class="form-control" placeholder="Enter your username" required autofocus>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="password-wrapper">
+                        <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password" required>
+                        <i class="fas fa-eye password-toggle" id="togglePassword" onclick="togglePasswordVisibility()"></i>
+                    </div>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="{% url 'password_reset' %}">
+                        <i class="fas fa-question-circle"></i> Forgot Password?
+                    </a>
+                </div>
+                
+                <div class="slider-captcha">
+                    <div class="slider-track" id="sliderTrack">
+                        <div class="slider-progress" id="sliderProgress"></div>
+                        <div class="slider-text" id="sliderText">Slide to verify you're human 👉</div>
+                        <div class="slider-handle" id="sliderHandle">
+                            🤝
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="hidden" name="captcha_token" id="captchaToken" value="">
+                
+                <button type="submit" class="btn-login" id="submitBtn" disabled>
+                    <i class="fas fa-sign-in-alt"></i> Login to AuctionHub
+                </button>
+            </form>
+            
+            <div class="divider">
+                <span>New to AuctionHub?</span>
+            </div>
+            
+            <div class="register-link">
+                <a href="{% url 'register' %}">
+                    <i class="fas fa-user-plus"></i> Create a new account
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const CAPTCHA_CHALLENGE = "{{ captcha_challenge|default:'' }}";
+
+async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Password Toggle
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('togglePassword');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    }
+}
+
+// Slider Captcha
+let isDragging = false;
+let startX = 0;
+let currentX = 0;
+let verified = false;
+
+const handle = document.getElementById('sliderHandle');
+const track = document.getElementById('sliderTrack');
+const progress = document.getElementById('sliderProgress');
+const sliderText = document.getElementById('sliderText');
+const submitBtn = document.getElementById('submitBtn');
+const captchaInput = document.getElementById('captchaToken');
+
+handle.addEventListener('mousedown', startDrag);
+handle.addEventListener('touchstart', startDrag);
+
+document.addEventListener('mousemove', drag);
+document.addEventListener('touchmove', drag);
+
+document.addEventListener('mouseup', stopDrag);
+document.addEventListener('touchend', stopDrag);
+
+function startDrag(e) {
+    if (verified) return;
+    isDragging = true;
+    startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+}
+
+function drag(e) {
+    if (!isDragging || verified) return;
+    e.preventDefault();
+    
+    const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+    const trackRect = track.getBoundingClientRect();
+    const maxMove = trackRect.width - 60;
+    
+    let moveX = clientX - trackRect.left - 30;
+    moveX = Math.max(0, Math.min(moveX, maxMove));
+    
+    handle.style.left = moveX + 'px';
+    progress.style.width = (moveX / maxMove * 100) + '%';
+    
+    if (moveX >= maxMove * 0.95) {
+        verifySuccess();
+    }
+}
+
+function stopDrag() {
+    if (!verified && isDragging) {
+        handle.style.left = '0px';
+        progress.style.width = '0%';
+    }
+    isDragging = false;
+}
+
+async function verifySuccess() {
+    verified = true;
+    isDragging = false;
+    
+    handle.classList.add('verified');
+    sliderText.classList.add('verified');
+    sliderText.textContent = '✓ Verified! You\'re all set';
+    progress.style.width = '100%';
+    
+    const token = await sha256(CAPTCHA_CHALLENGE + ':completed');
+    captchaInput.value = token;
+    submitBtn.disabled = false;
+    
+    handle.style.cursor = 'default';
+}
+
+// Form validation
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    if (!verified) {
+        e.preventDefault();
+        alert('Please complete the verification slider');
+        return false;
+    }
+});
+</script>
+{% endblock %}
