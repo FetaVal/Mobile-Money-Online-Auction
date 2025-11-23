@@ -1,11 +1,6 @@
 # AuctionHub - Online Auction System with Mobile Money Integration
 
 **Final Year Project - Bachelor of Science in Computer Science**  
-**Student:** Feta V Joshua (Roll No. 011230391)  
-**Institution:** International Business Science and Technology University (ISBAT), Kampala, Uganda  
-
-**Development Period:** September - November, 2025
-
 
 ## Project Overview
 
