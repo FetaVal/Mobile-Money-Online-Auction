@@ -3,22 +3,20 @@
 **Final Year Project - Bachelor of Science in Computer Science**  
 **Student:** Feta V Joshua (Roll No. 011230391)  
 **Institution:** International Business Science and Technology University (ISBAT), Kampala, Uganda  
-**Supervisor:** Eng. Kibwika N Bashir  
-**Development Period:** September 27 - November 17, 2025
 
----
+**Development Period:** September - November, 2025
 
-## 🎯 Project Overview
+
+## Project Overview
 
 AuctionHub is a comprehensive Django-based online auction platform designed specifically for Uganda's digital economy. The system integrates mobile money payments (MTN Mobile Money, Airtel Money), USSD/SMS support for offline access, AI-powered fraud detection, and blockchain-inspired transaction logging to address real-world challenges in financial inclusion and trust-building.
 
 **Live Demo:** [Coming Soon - Deployment in Progress]
 
----
 
-## ✨ Key Features
+## Key Features
 
-### 🛒 **Core Auction Platform**
+### **Core Auction Platform**
 - Real-time bidding with WebSocket updates
 - Category-based item browsing and advanced search
 - Multi-image product galleries
@@ -26,20 +24,20 @@ AuctionHub is a comprehensive Django-based online auction platform designed spec
 - Shopping cart functionality
 - Review and rating system
 
-### 💰 **Payment Integration**
+### **Payment Integration**
 - **Mobile Money:** MTN Mobile Money, Airtel Money (via Flutterwave API)
 - **International:** Stripe, PayPal
 - **Digital Wallet:** Integrated wallet for instant bidding
 - Multi-currency support (UGX, USD, EUR)
 - 5% platform transaction fee
 
-### 📱 **USSD/SMS Support**
+### **USSD/SMS Support**
 - Offline bidding via USSD (*354# for MTN, *789# for Airtel)
 - USSD item listing and management
 - SMS notifications for bid confirmations
 - Feature phone accessibility
 
-### 🔒 **Security & Trust**
+### **Security & Trust**
 - **AI-Powered Fraud Detection:** 15 detection algorithms including:
   - Rapid bidding pattern analysis
   - New account restrictions for high-value items
@@ -50,21 +48,20 @@ AuctionHub is a comprehensive Django-based online auction platform designed spec
 - **KYC Verification:** Admin-approved seller verification system
 - **Two-Factor Authentication:** Enhanced account security
 
-### 👥 **Three-Tier User System**
+### **Three-Tier User System**
 1. **Buyers:** Browse, bid, purchase, review
 2. **Verified Sellers:** Admin-approved sellers with KYC badges
 3. **Administrators:** Platform management, fraud monitoring, analytics
 
-### 📊 **Admin Dashboard**
+### **Admin Dashboard**
 - User and seller management
 - Revenue tracking and analytics
 - Payment monitoring and reconciliation
 - Fraud alert review and resolution
 - Content moderation tools
 
----
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### **Backend**
 - **Framework:** Django 5.2.8
@@ -95,30 +92,15 @@ AuctionHub is a comprehensive Django-based online auction platform designed spec
 - Docker Compose production stack
 - Pytest (66 comprehensive tests)
 
----
 
-## 📋 Installation & Setup
-
-### **🪟 Windows Users - READ THIS FIRST!**
-
-**If you're on Windows 10/11, HP EliteBook, or any Windows laptop:**
-
-👉 **Follow the detailed guide:** [WINDOWS_INSTALLATION_GUIDE.md](./WINDOWS_INSTALLATION_GUIDE.md)
-
-This guide covers:
-- Redis installation for Windows (3 options: Docker, Memurai, WSL2)
-- Common Windows errors and fixes
-- Step-by-step PowerShell commands
-- Troubleshooting HTTPS/SSL errors
-
----
+## Installation & Setup
 
 ### **Prerequisites**
 - Python 3.11+
-- Redis server (optional - see simplified setup below)
-- MySQL (for production only)
+- Redis server
+- MySQL (for production)
 
-### **Quick Start (Linux/Mac)**
+### **Local Development Setup**
 
 1. **Clone the repository**
 ```bash
@@ -129,7 +111,7 @@ cd Mobile-Money-Online-Auction-System
 2. **Create virtual environment**
 ```bash
 python -m venv venv
-source venv/bin/activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
 3. **Install dependencies**
@@ -140,7 +122,7 @@ pip install -r requirements.txt
 4. **Environment Configuration**
 ```bash
 cp .env.example .env
-# Edit .env with your API keys (optional for testing):
+# Edit .env with your API keys:
 # - OPENAI_API_KEY
 # - FLUTTERWAVE_SECRET_KEY
 # - STRIPE_SECRET_KEY
@@ -154,31 +136,20 @@ python manage.py createsuperuser
 ```
 
 6. **Run development server**
-
-**Option A: With Redis (Full Features)**
 ```bash
 # Terminal 1: Start Redis
 redis-server
 
 # Terminal 2: Start Django with Channels
-daphne -b 0.0.0.0 -p 8000 auction_system.asgi:application
-```
-
-**Option B: Without Redis (Simplified)**
-```bash
-# Standard Django development server (no real-time features)
-python manage.py runserver 0.0.0.0:8000
+daphne -b 0.0.0.0 -p 5000 auction_system.asgi:application
 ```
 
 7. **Access the platform**
-- Main site: **http://127.0.0.1:8000** (NOT https://)
-- Admin panel: **http://127.0.0.1:8000/admin**
+- Main site: http://localhost:5000
+- Admin panel: http://localhost:5000/admin
 
-⚠️ **Important:** Always use `http://` not `https://` when accessing localhost!
 
----
-
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 Mobile-Money-Online-Auction-System/
@@ -195,9 +166,8 @@ Mobile-Money-Online-Auction-System/
 └── README.md               # This file
 ```
 
----
 
-## 🧪 Testing
+## Testing
 
 The project includes 66 comprehensive tests covering:
 - Authentication and authorization
@@ -217,9 +187,8 @@ pytest
 - Integration tests: Payment flows, WebSocket connections
 - User Acceptance Testing: 15 participants, 82.4 SUS score
 
----
 
-## 📊 Performance Metrics
+## Performance Metrics
 
 Based on User Acceptance Testing (November 2025):
 
@@ -230,9 +199,8 @@ Based on User Acceptance Testing (November 2025):
 - **Response Time:** <2 seconds average
 - **Mobile Responsiveness:** 100% (all devices)
 
----
 
-## 🔐 Security Features
+## Security Features
 
 1. **Input Validation:** All user inputs sanitized against XSS/SQL injection
 2. **CSRF Protection:** Django's built-in CSRF middleware
@@ -242,9 +210,8 @@ Based on User Acceptance Testing (November 2025):
 6. **Fraud Detection:** 15+ algorithms monitoring transactions
 7. **Transaction Integrity:** SHA-256 hash chains prevent tampering
 
----
 
-## 📱 USSD Access
+## USSD Access
 
 **MTN Mobile Money Users:**
 - Dial `*354#`
@@ -260,7 +227,7 @@ Based on User Acceptance Testing (November 2025):
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 The platform supports deployment via:
 - **AWS EC2:** Production deployment with scalable infrastructure
@@ -276,9 +243,8 @@ The platform supports deployment via:
 - [ ] Enable HTTPS/SSL certificates
 - [ ] Configure payment gateway production keys
 
----
 
-## 📖 Documentation
+## Documentation
 
 - **Project Report:** `FINAL_PROJECT_REPORT.md` (45,811 words, 70 citations)
 - **Defense Presentation:** `DEFENSE_PRESENTATION_SLIDES.md`
@@ -287,9 +253,8 @@ The platform supports deployment via:
 - **Threat Model:** `THREAT_MODEL.md`
 - **Testing Guide:** `TESTING_FRAUD_DETECTION.md`
 
----
 
-## 🎓 Academic Context
+## Academic Context
 
 This project was developed as a final year capstone project for the Bachelor of Science in Computer Science program at ISBAT University. The research addresses Uganda's digital divide and financial inclusion challenges through innovative integration of:
 
@@ -307,43 +272,20 @@ This project was developed as a final year capstone project for the Bachelor of 
 - RQ6: Blockchain-inspired transparency without full blockchain overhead
 - RQ7: Multi-faceted trust-building in low-trust environments
 
----
 
-## 🤝 Contributing
+## Contributing
 
-This is an academic project submitted for evaluation. After successful defense (December 5, 2025), the project may be opened for community contributions.
+This is an academic project submitted for evaluation. After successful defense, the project may be opened for community contributions.
 
----
 
-## 📧 Contact
-
-**Developer:** Feta V Joshua  
-**Email:** [Your Email]  
-**Institution:** International Business Science and Technology University (ISBAT)  
-**Supervisor:** Eng. Kibwika N Bashir  
-
----
-
-## 📄 License
+## License
 
 This project is submitted as academic work for ISBAT University. All rights reserved pending graduation and final evaluation.
 
----
-
-## 🙏 Acknowledgments
-
-- **Eng. Kibwika N Bashir** - Project supervisor and technical guidance
-- **ISBAT University Faculty** - Academic support and resources
-- **User Acceptance Testing Participants** - 15 volunteers providing valuable feedback
-- **Payment Gateway Partners** - Flutterwave, Stripe, PayPal for sandbox access
-- **Open Source Community** - Django, Redis, Bootstrap, and supporting libraries
-
----
-
-**Built with ❤️ for Uganda's digital economy**
 
 *"Bridging the digital divide through innovative e-commerce solutions that combine global best practices with local payment infrastructure."*
 
----
 
-**Project Status:** ✅ Completed (Nov 17, 2025) | 🎯 Lecturer Inspection (Nov 20, 2025) | 🎓 Final Defense (Dec 5, 2025)
+
+
+
