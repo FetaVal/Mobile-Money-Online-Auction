@@ -1,0 +1,88 @@
+{% comment %}
+Dynamic Background Template
+Usage: {% include 'includes/dynamic_background.html' with bg_slot='login' fallback_gradient='linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)' %}
+{% endcomment %}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+    
+    .dynamic-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .background-media-video,
+    .background-media-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .background-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+</style>
+
+<div class="dynamic-background">
+    {% if bg_slot == 'login' and backgrounds.login and backgrounds.login.is_active %}
+        {% if backgrounds.login.media_type == 'video' %}
+            <video class="background-media-video" autoplay muted loop playsinline preload="auto"
+                   {% if backgrounds.login.poster_image %}poster="{{ backgrounds.login.poster_image.url }}"{% endif %}>
+                <source src="{{ backgrounds.login.media_file.url }}" type="{% if backgrounds.login.media_file.url|slice:'-4:' == 'webm' %}video/webm{% else %}video/mp4{% endif %}">
+            </video>
+        {% else %}
+            <div class="background-media-image" style="background-image: url('{{ backgrounds.login.media_file.url }}'); background-size: cover; background-position: center;"></div>
+        {% endif %}
+        <div class="background-overlay" style="background-color: {{ backgrounds.login.overlay_color }}; opacity: {{ backgrounds.login.overlay_opacity }};"></div>
+    
+    {% elif bg_slot == 'register' and backgrounds.register and backgrounds.register.is_active %}
+        {% if backgrounds.register.media_type == 'video' %}
+            <video class="background-media-video" autoplay muted loop playsinline preload="auto"
+                   {% if backgrounds.register.poster_image %}poster="{{ backgrounds.register.poster_image.url }}"{% endif %}>
+                <source src="{{ backgrounds.register.media_file.url }}" type="{% if backgrounds.register.media_file.url|slice:'-4:' == 'webm' %}video/webm{% else %}video/mp4{% endif %}">
+            </video>
+        {% else %}
+            <div class="background-media-image" style="background-image: url('{{ backgrounds.register.media_file.url }}'); background-size: cover; background-position: center;"></div>
+        {% endif %}
+        <div class="background-overlay" style="background-color: {{ backgrounds.register.overlay_color }}; opacity: {{ backgrounds.register.overlay_opacity }};"></div>
+    
+    {% elif bg_slot == 'password_reset' and backgrounds.password_reset and backgrounds.password_reset.is_active %}
+        {% if backgrounds.password_reset.media_type == 'video' %}
+            <video class="background-media-video" autoplay muted loop playsinline preload="auto"
+                   {% if backgrounds.password_reset.poster_image %}poster="{{ backgrounds.password_reset.poster_image.url }}"{% endif %}>
+                <source src="{{ backgrounds.password_reset.media_file.url }}" type="{% if backgrounds.password_reset.media_file.url|slice:'-4:' == 'webm' %}video/webm{% else %}video/mp4{% endif %}">
+            </video>
+        {% else %}
+            <div class="background-media-image" style="background-image: url('{{ backgrounds.password_reset.media_file.url }}'); background-size: cover; background-position: center;"></div>
+        {% endif %}
+        <div class="background-overlay" style="background-color: {{ backgrounds.password_reset.overlay_color }}; opacity: {{ backgrounds.password_reset.overlay_opacity }};"></div>
+    
+    {% elif bg_slot == 'home_hero' and backgrounds.home_hero and backgrounds.home_hero.is_active %}
+        {% if backgrounds.home_hero.media_type == 'video' %}
+            <video class="background-media-video" autoplay muted loop playsinline preload="auto"
+                   {% if backgrounds.home_hero.poster_image %}poster="{{ backgrounds.home_hero.poster_image.url }}"{% endif %}>
+                <source src="{{ backgrounds.home_hero.media_file.url }}" type="{% if backgrounds.home_hero.media_file.url|slice:'-4:' == 'webm' %}video/webm{% else %}video/mp4{% endif %}">
+            </video>
+        {% else %}
+            <div class="background-media-image" style="background-image: url('{{ backgrounds.home_hero.media_file.url }}'); background-size: cover; background-position: center;"></div>
+        {% endif %}
+        <div class="background-overlay" style="background-color: {{ backgrounds.home_hero.overlay_color }}; opacity: {{ backgrounds.home_hero.overlay_opacity }};"></div>
+    
+    {% else %}
+        <div class="background-overlay" style="background: {{ fallback_gradient }};"></div>
+    {% endif %}
+</div>

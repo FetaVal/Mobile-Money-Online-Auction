@@ -1,0 +1,593 @@
+/* Mobile Responsive CSS for AuctionHub */
+
+/* Mobile-first breakpoints */
+/* Small phones: 320-480px */
+/* Phones: 481-767px */
+/* Tablets: 768-1024px */
+/* Desktop: 1025px+ */
+
+/* ============================================
+   MOBILE TYPOGRAPHY & SPACING
+   ============================================ */
+
+@media (max-width: 767px) {
+    /* Hero Section - Mobile */
+    .hero-section {
+        padding: 60px 0 40px !important;
+        margin-bottom: 20px !important;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem !important; /* Down from 4rem */
+        line-height: 1.2 !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .hero-section .tagline {
+        font-size: 1rem !important; /* Down from 1.3rem */
+        line-height: 1.5 !important;
+        margin-bottom: 25px !important;
+        padding: 0 10px;
+    }
+    
+    /* Hero Buttons - Stack vertically on mobile */
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 20px;
+    }
+    
+    .hero-buttons .btn {
+        padding: 14px 30px !important;
+        font-size: 1rem !important;
+        margin: 0 !important;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    /* Floating shapes - Hide or reduce on mobile */
+    .shape {
+        display: none; /* Remove decorative elements on small screens */
+    }
+    
+    /* Search Section */
+    .search-section {
+        padding: 0 15px !important;
+        margin: 20px auto 30px !important;
+    }
+    
+    .search-input {
+        padding: 15px 20px !important;
+        font-size: 14px !important;
+    }
+    
+    .input-group-text {
+        padding: 0 15px !important;
+    }
+    
+    /* Main Content */
+    .main-content-section {
+        padding: 30px 0 !important;
+    }
+    
+    /* Filters Sidebar - Full width on mobile */
+    .filters-sidebar {
+        position: static !important;
+        margin-bottom: 20px;
+        padding: 20px !important;
+        border-radius: 15px !important;
+    }
+    
+    .filters-title {
+        font-size: 18px !important;
+        margin-bottom: 20px !important;
+    }
+    
+    /* Item Grid - Single column on mobile */
+    .items-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+    
+    /* Item Cards */
+    .item-card {
+        margin-bottom: 15px;
+    }
+    
+    .item-card .card-title {
+        font-size: 18px !important;
+    }
+    
+    .item-card .card-text {
+        font-size: 14px !important;
+    }
+    
+    /* ============================================
+       ITEM DETAIL PAGE - MOBILE
+       ============================================ */
+    
+    .item-detail-container {
+        padding: 20px 0 !important;
+    }
+    
+    .item-main-card {
+        margin-bottom: 20px !important;
+        border-radius: 10px !important;
+    }
+    
+    /* Image Gallery */
+    .main-image-container {
+        height: 300px !important; /* Down from 500px */
+    }
+    
+    .main-image {
+        max-height: 300px !important;
+    }
+    
+    .thumbnail-gallery {
+        padding: 10px !important;
+        gap: 8px !important;
+    }
+    
+    .thumbnail {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    /* Item Info */
+    .item-info {
+        padding: 20px 15px !important;
+    }
+    
+    .item-title {
+        font-size: 24px !important; /* Down from 32px */
+        line-height: 1.3 !important;
+    }
+    
+    .item-category {
+        font-size: 12px !important;
+        padding: 5px 12px !important;
+    }
+    
+    /* Price Section */
+    .price-section {
+        padding: 20px !important;
+        margin-bottom: 20px !important;
+    }
+    
+    .current-price {
+        font-size: 32px !important; /* Down from 42px */
+    }
+    
+    .price-details {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+    
+    /* Auction Stats - Stack on mobile */
+    .auction-stats {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+    
+    .stat-box {
+        padding: 15px !important;
+    }
+    
+    /* Bid Form */
+    .bid-form {
+        padding: 20px 15px !important;
+    }
+    
+    .bid-input {
+        font-size: 16px !important;
+        padding: 12px 15px !important;
+    }
+    
+    .btn-submit-bid {
+        padding: 14px !important;
+        font-size: 16px !important;
+    }
+    
+    /* ============================================
+       AUTH PAGES - MOBILE
+       ============================================ */
+    
+    .login-container,
+    .register-container,
+    .password-reset-container {
+        padding: 20px 15px !important;
+    }
+    
+    .login-card,
+    .register-card,
+    .password-reset-card {
+        max-width: 100% !important;
+        border-radius: 15px !important;
+    }
+    
+    .login-header,
+    .register-header,
+    .password-reset-header {
+        padding: 30px 20px !important;
+    }
+    
+    .login-header h1,
+    .register-header h1,
+    .password-reset-header h1 {
+        font-size: 24px !important;
+    }
+    
+    .login-header p,
+    .register-header p,
+    .password-reset-header p {
+        font-size: 14px !important;
+    }
+    
+    .login-body,
+    .register-body,
+    .password-reset-body {
+        padding: 30px 20px !important;
+    }
+    
+    /* Form Elements */
+    .form-control {
+        font-size: 16px !important; /* Prevents zoom on iOS */
+        padding: 12px 15px !important;
+    }
+    
+    .form-label {
+        font-size: 14px !important;
+    }
+    
+    .btn-submit {
+        padding: 14px !important;
+        font-size: 16px !important;
+    }
+    
+    /* ============================================
+       NAVIGATION - MOBILE
+       ============================================ */
+    
+    .navbar-brand {
+        font-size: 1.2rem !important;
+    }
+    
+    .navbar-collapse {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+    
+    .navbar-nav {
+        gap: 5px;
+    }
+    
+    .nav-item {
+        text-align: left;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding: 8px 0;
+    }
+    
+    .nav-item:last-child {
+        border-bottom: none;
+    }
+    
+    .nav-link {
+        padding: 10px !important;
+        font-size: 15px !important;
+    }
+    
+    .dropdown-menu {
+        background: rgba(255, 255, 255, 0.98);
+        border: none;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* ============================================
+       WALLET & DASHBOARD - MOBILE
+       ============================================ */
+    
+    .wallet-header {
+        padding: 20px 15px !important;
+    }
+    
+    .wallet-balance {
+        font-size: 32px !important;
+    }
+    
+    .wallet-cards {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+    
+    .transaction-card {
+        padding: 15px !important;
+    }
+    
+    /* ============================================
+       MODALS - MOBILE
+       ============================================ */
+    
+    .modal-dialog {
+        margin: 10px !important;
+        max-width: calc(100% - 20px) !important;
+    }
+    
+    .modal-content {
+        border-radius: 15px !important;
+    }
+    
+    .modal-header {
+        padding: 20px 15px !important;
+    }
+    
+    .modal-body {
+        padding: 20px 15px !important;
+    }
+    
+    .modal-footer {
+        padding: 15px !important;
+    }
+    
+    /* How It Works Modal */
+    .step-content h3 {
+        font-size: 20px !important;
+    }
+    
+    .step-content p {
+        font-size: 14px !important;
+    }
+    
+    .step-icon {
+        font-size: 48px !important;
+        width: 80px !important;
+        height: 80px !important;
+    }
+    
+    /* ============================================
+       TABLES - MOBILE (Make Responsive)
+       ============================================ */
+    
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    table {
+        font-size: 14px !important;
+    }
+    
+    table th,
+    table td {
+        padding: 10px 8px !important;
+        white-space: nowrap;
+    }
+    
+    /* ============================================
+       CARDS & CONTAINERS - MOBILE
+       ============================================ */
+    
+    .card {
+        margin-bottom: 15px !important;
+        border-radius: 12px !important;
+    }
+    
+    .card-header {
+        padding: 15px !important;
+        font-size: 16px !important;
+    }
+    
+    .card-body {
+        padding: 15px !important;
+    }
+    
+    .container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+    
+    /* ============================================
+       FOOTER - MOBILE
+       ============================================ */
+    
+    footer {
+        padding: 1.5rem 0 !important;
+        font-size: 14px !important;
+    }
+    
+    footer .container {
+        text-align: center;
+    }
+    
+    footer .row > div {
+        margin-bottom: 20px;
+    }
+    
+    /* ============================================
+       UTILITIES - MOBILE
+       ============================================ */
+    
+    /* Hide desktop-only elements */
+    .desktop-only {
+        display: none !important;
+    }
+    
+    /* Show mobile-only elements */
+    .mobile-only {
+        display: block !important;
+    }
+    
+    /* Spacing adjustments */
+    .mb-5 {
+        margin-bottom: 2rem !important;
+    }
+    
+    .mt-5 {
+        margin-top: 2rem !important;
+    }
+    
+    .p-5 {
+        padding: 2rem !important;
+    }
+    
+    /* Image responsiveness */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    /* Prevent horizontal scroll */
+    body {
+        overflow-x: hidden;
+    }
+    
+    /* Touch-friendly buttons */
+    .btn {
+        min-height: 44px; /* iOS accessibility guidelines */
+        padding: 12px 20px !important;
+    }
+    
+    /* ============================================
+       CHAT & MESSAGING - MOBILE
+       ============================================ */
+    
+    .chat-container {
+        height: calc(100vh - 120px) !important;
+    }
+    
+    .message-list {
+        font-size: 14px !important;
+    }
+    
+    .message-bubble {
+        max-width: 85% !important;
+        padding: 10px 15px !important;
+        font-size: 14px !important;
+    }
+    
+    .message-input {
+        font-size: 16px !important;
+        padding: 12px !important;
+    }
+    
+    /* ============================================
+       USSD SIMULATOR - MOBILE
+       ============================================ */
+    
+    .ussd-phone {
+        max-width: 100% !important;
+        margin: 0 10px !important;
+    }
+    
+    .ussd-screen {
+        padding: 15px !important;
+        font-size: 14px !important;
+    }
+    
+    .ussd-button {
+        padding: 12px !important;
+        font-size: 16px !important;
+    }
+}
+
+/* ============================================
+   SMALL PHONES (320-480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+    .hero-section h1 {
+        font-size: 1.75rem !important;
+    }
+    
+    .hero-section .tagline {
+        font-size: 0.95rem !important;
+    }
+    
+    .item-title {
+        font-size: 20px !important;
+    }
+    
+    .current-price {
+        font-size: 28px !important;
+    }
+    
+    .btn {
+        font-size: 14px !important;
+        padding: 10px 16px !important;
+    }
+    
+    .modal-dialog {
+        margin: 5px !important;
+    }
+}
+
+/* ============================================
+   LANDSCAPE MODE ON PHONES
+   ============================================ */
+
+@media (max-width: 767px) and (orientation: landscape) {
+    .hero-section {
+        padding: 40px 0 30px !important;
+    }
+    
+    .main-image-container {
+        height: 250px !important;
+    }
+    
+    .chat-container {
+        height: calc(100vh - 80px) !important;
+    }
+}
+
+/* ============================================
+   TABLETS (768-1024px)
+   ============================================ */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .hero-section h1 {
+        font-size: 3rem !important;
+    }
+    
+    .items-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    .auction-stats {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+    
+    .main-image-container {
+        height: 400px !important;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY - HIGH CONTRAST
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid currentColor !important;
+    }
+    
+    .form-control {
+        border: 2px solid #333 !important;
+    }
+}
+
+/* ============================================
+   REDUCE MOTION FOR ACCESSIBILITY
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
